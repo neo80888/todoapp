@@ -5,9 +5,10 @@
 /* Day colors. Night colors override them below. */
 :root {
   color-scheme: light;
-  --page: #f3f4f6;
+  --page: #dbeafe;
   --surface: #fff;
   --text: #1f2937;
+  --title: #1d4ed8;
   --heading: #4b5563;
   --muted: #6b7280;
   --border: #d1d5db;
@@ -27,6 +28,7 @@
   --page: #111827;
   --surface: #1f2937;
   --text: #f3f4f6;
+  --title: #93c5fd;
   --heading: #d1d5db;
   --muted: #9ca3af;
   --border: #4b5563;
@@ -64,6 +66,7 @@ header {
 
 h1 {
   font-size: 1.6rem;
+  color: var(--title);
 }
 
 form,
