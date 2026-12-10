@@ -5,7 +5,7 @@
 /* Day colors. Night colors override them below. */
 :root {
   color-scheme: light;
-  --page: #dbeafe;
+  --page: linear-gradient(160deg, #e0e7ff, #fdf2f8);
   --surface: #fff;
   --text: #1f2937;
   --title: #1d4ed8;
@@ -45,10 +45,12 @@
 
 body {
   margin: 0;
+  /* Stretches the background over the whole window when the list is short. */
+  min-height: 100vh;
   /* Extra room below so the Undo bar does not cover the last controls. */
   padding: 2rem 1rem 5rem;
   font-family: "Segoe UI", system-ui, sans-serif;
-  background: var(--page);
+  background: var(--page) fixed;
   color: var(--text);
 }
 
