@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>My To-Do List</h1>
+      <button id="theme-toggle" type="button"></button>
+    </header>
+
+    <form id="add-form">
+      <input id="new-task" type="text" placeholder="What needs doing?" aria-label="New task" autocomplete="off" required>
+      <label>Due <input id="new-due" type="date" max="9999-12-31"></label>
+      <select id="new-priority" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit">Add</button>
+    </form>
+
+    <div id="filters">
+      <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks" autocomplete="off">
+      <select id="status-filter" aria-label="Filter by status" autocomplete="off">
+        <option value="all" selected>All statuses</option>
+        <option value="todo">To do</option>
+        <option value="in-progress">In progress</option>
+        <option value="done">Done</option>
+      </select>
+    </div>
+
+    <p id="error" role="alert" hidden></p>
+    <p id="empty">No tasks yet.</p>
+    <ul id="task-list"></ul>
+
+    <section id="completed" hidden>
+      <h2>Completed</h2>
+      <ul id="completed-list"></ul>
+    </section>
+
+    <div id="backup">
+      <button id="export" type="button">Export</button>
+      <button id="import" type="button">Import</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+
+    <p id="undo" role="status" hidden>Task deleted. <button id="undo-button" type="button">Undo</button></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

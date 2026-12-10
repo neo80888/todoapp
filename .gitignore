@@ -1,0 +1,9 @@
+# Old manual snapshot; git keeps history from here on
+backup-before-5-features/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# OS clutter
+Thumbs.db
+desktop.ini

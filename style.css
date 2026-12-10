@@ -1,0 +1,235 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Day colors. Night colors override them below. */
+:root {
+  color-scheme: light;
+  --page: #f3f4f6;
+  --surface: #fff;
+  --text: #1f2937;
+  --heading: #4b5563;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --error: #b91c1c;
+  --high-bg: #fee2e2;
+  --high-text: #991b1b;
+  --medium-bg: #ffedd5;
+  --medium-text: #9a3412;
+  --low-bg: #dcfce7;
+  --low-text: #166534;
+  --overdue-bg: #b91c1c;
+  --overdue-text: #fff;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --page: #111827;
+  --surface: #1f2937;
+  --text: #f3f4f6;
+  --heading: #d1d5db;
+  --muted: #9ca3af;
+  --border: #4b5563;
+  --error: #fca5a5;
+  --high-bg: #4c1d1d;
+  --high-text: #fecaca;
+  --medium-bg: #4a2a12;
+  --medium-text: #fed7aa;
+  --low-bg: #14391f;
+  --low-text: #bbf7d0;
+  --overdue-bg: #fca5a5;
+  --overdue-text: #450a0a;
+}
+
+body {
+  margin: 0;
+  /* Extra room below so the Undo bar does not cover the last controls. */
+  padding: 2rem 1rem 5rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+form,
+li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+}
+
+#add-form,
+li {
+  flex-wrap: wrap;
+}
+
+#add-form label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#new-task {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+#search {
+  flex: 1;
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+form button {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface);
+  border-left: 5px solid #9ca3af;
+  border-radius: 6px;
+}
+
+li.in-progress {
+  border-left-color: #f59e0b;
+}
+
+li.done {
+  border-left-color: #16a34a;
+}
+
+/* Fills the first line, leaving room for the Overdue badge. The controls are
+   all wider than that room, so they start on the next line. */
+.title,
+.title-input {
+  flex: 1 1 calc(100% - 6rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+button.title {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.overdue-label {
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: var(--overdue-bg);
+  color: var(--overdue-text);
+  font-size: 0.85rem;
+}
+
+#backup {
+  margin-top: 2rem;
+}
+
+#undo {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+li.done .title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+h2 {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  color: var(--heading);
+}
+
+/* To do tasks are colored by priority. */
+li.todo.high {
+  background: var(--high-bg);
+  border-left-color: #dc2626;
+}
+
+li.todo.medium {
+  background: var(--medium-bg);
+  border-left-color: #ea580c;
+}
+
+li.todo.low {
+  background: var(--low-bg);
+  border-left-color: #16a34a;
+}
+
+.priority.low {
+  background: var(--low-bg);
+  color: var(--low-text);
+}
+
+.priority.medium {
+  background: var(--medium-bg);
+  color: var(--medium-text);
+}
+
+.priority.high {
+  background: var(--high-bg);
+  color: var(--high-text);
+}
+
+#empty {
+  color: var(--muted);
+}
+
+#error {
+  color: var(--error);
+}
